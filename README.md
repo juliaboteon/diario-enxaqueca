@@ -54,22 +54,32 @@ diario-enxaqueca/
 
 ## Como Executar Localmente
 
-1. **Clone o repositório:**
-   ```bash
-   git clone [https://github.com/juliaboteon/diario-enxaqueca.git](https://github.com/juliaboteon/diario-enxaqueca.git)
-   cd diario-enxaqueca
-   ```
+### Opção 1: Usando XAMPP (Recomendado)
 
-2. **Configure o banco de dados:**
-   - Crie um banco de dados MySQL (ex.: `diario_enxaqueca`) e importe a estrutura das tabelas `usuarios` e `crises`.
-   - Ajuste as credenciais de acesso no arquivo `db.php`.
+1. **Instale e inicie os serviços:**
+   - Baixe e abra o **XAMPP Control Panel** e inicie os módulos **Apache** e **MySQL**.
 
-3. **Configure a API de clima (opcional):**
-   - Insira sua chave ou endpoint da API meteorológica no arquivo de configuração correspondente para habilitar a coleta automática de pressão, umidade e temperatura no momento do registro.
+2. **Coloque o projeto na pasta do servidor:**
+   - Clone ou extraia a pasta do projeto dentro do diretório `htdocs` do XAMPP (ex.: `C:\xampp\htdocs\diario-enxaqueca`).
 
-4. **Inicie o servidor local:**
-   - Utilizando o servidor embutido do PHP:
+3. **Crie o banco de dados:**
+   - Acesse `http://localhost/phpmyadmin` no navegador.
+   - Crie um banco de dados chamado `diario_enxaqueca` (ou importe diretamente o arquivo `schema.sql` na aba **Importar**).
+
+4. **Configure a conexão e a API:**
+   - Abra o arquivo `db.php` e verifique se o usuário (`root`), senha (vazia por padrão no XAMPP) e nome do banco conferem com o seu ambiente.
+   - *(Opcional)* Configure sua chave/endpoint da API de clima para habilitar a coleta automática dos dados meteorológicos.
+
+5. **Acesse no navegador:**
+   - Abra `http://localhost/diario-enxaqueca` e crie sua conta na tela inicial.
+
+---
+
+### Opção 2: Servidor embutido do PHP (Alternativa)
+
+Caso já tenha PHP e MySQL configurados diretamente no sistema:
+
 ```bash
+git clone [https://github.com/seu-usuario/diario-enxaqueca.git](https://github.com/seu-usuario/diario-enxaqueca.git)
+cd diario-enxaqueca
 php -S localhost:8000
-```
-   - Acesse `http://localhost:8000` no navegador.
